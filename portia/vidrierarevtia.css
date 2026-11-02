@@ -1,0 +1,172 @@
+<div class="vdr">
+  <svg class="vdr-defs" aria-hidden="true">
+    <defs>
+      <filter id="vdr-gris">
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer>
+          <feFuncR type="gamma" amplitude=".80" exponent="1.15" offset="0"/>
+          <feFuncG type="gamma" amplitude=".42" exponent="1.15" offset="0"/>
+          <feFuncB type="gamma" amplitude=".68" exponent="1.15" offset="0"/>
+        </feComponentTransfer>
+      </filter>
+      <filter id="vdr-gris-b">
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer>
+          <feFuncR type="gamma" amplitude=".52" exponent="1.25" offset="0"/>
+          <feFuncG type="gamma" amplitude=".36" exponent="1.25" offset="0"/>
+          <feFuncB type="gamma" amplitude=".80" exponent="1.25" offset="0"/>
+        </feComponentTransfer>
+      </filter>
+      <filter id="vdr-ruido" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" stitchTiles="stitch"/>
+        <feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  1.2 0 0 0 -.25"/>
+      </filter>
+      <radialGradient id="vdr-vineta" cx=".5" cy=".5" r=".7">
+        <stop offset=".45" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity=".9"/>
+      </radialGradient>
+      <radialGradient id="vdr-disco">
+        <stop offset="0" stop-color="#0b0a0e"/>
+        <stop offset=".8" stop-color="#08070a"/>
+        <stop offset="1" stop-color="#08070a" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="vdr-fundido-a" gradientUnits="userSpaceOnUse" x1="0" y1="215" x2="0" y2="400">
+        <stop offset="0" stop-color="#000"/>
+        <stop offset=".25" stop-color="#0d0d0d"/>
+        <stop offset=".5" stop-color="#3a3a3a"/>
+        <stop offset=".75" stop-color="#9a9a9a"/>
+        <stop offset="1" stop-color="#fff"/>
+      </linearGradient>
+      <mask id="vdr-mascara-a" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="520">
+        <rect width="200" height="520" fill="url(#vdr-fundido-a)"/>
+      </mask>
+      <linearGradient id="vdr-fundido-b" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="305">
+        <stop offset="0" stop-color="#fff"/>
+        <stop offset=".25" stop-color="#9a9a9a"/>
+        <stop offset=".5" stop-color="#3a3a3a"/>
+        <stop offset=".75" stop-color="#0d0d0d"/>
+        <stop offset="1" stop-color="#000"/>
+      </linearGradient>
+      <filter id="vdr-gif-bn" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix in="SourceGraphic" type="saturate" values="0" result="bn"/>
+        <feComponentTransfer in="bn" result="contraste">
+          <feFuncR type="gamma" amplitude=".92" exponent="1.15"/>
+          <feFuncG type="gamma" amplitude=".92" exponent="1.15"/>
+          <feFuncB type="gamma" amplitude=".92" exponent="1.15"/>
+        </feComponentTransfer>
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch" result="ruido"/>
+        <feColorMatrix in="ruido" type="saturate" values="0" result="ruidobn"/>
+        <feComposite in="ruidobn" in2="contraste" operator="arithmetic" k1="0" k2=".14" k3=".93" k4="-.06" result="textura"/>
+        <feComposite in="textura" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <filter id="vdr-gif-bn-claro" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix in="SourceGraphic" type="saturate" values="0" result="bn"/>
+        <feComponentTransfer in="bn" result="contraste">
+          <feFuncR type="gamma" amplitude="1" exponent="1.05"/>
+          <feFuncG type="gamma" amplitude="1" exponent="1.05"/>
+          <feFuncB type="gamma" amplitude="1" exponent="1.05"/>
+        </feComponentTransfer>
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch" result="ruido"/>
+        <feColorMatrix in="ruido" type="saturate" values="0" result="ruidobn"/>
+        <feComposite in="ruidobn" in2="contraste" operator="arithmetic" k1="0" k2=".12" k3=".95" k4="-.04" result="textura"/>
+        <feComposite in="textura" in2="SourceGraphic" operator="in"/>
+      </filter>
+      <mask id="vdr-mascara-b" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="520">
+        <rect width="200" height="520" fill="url(#vdr-fundido-b)"/>
+      </mask>
+      <clipPath id="vdr-hueco-a">
+        <path d="M14 506 L14 207 A158 158 0 0 1 100 66.4 A158 158 0 0 1 186 207 L186 506 Z"/>
+      </clipPath>
+      <clipPath id="vdr-hueco-b">
+        <path transform="translate(0 520) scale(1 -1)" d="M14 506 L14 207 A158 158 0 0 1 100 66.4 A158 158 0 0 1 186 207 L186 506 Z"/>
+      </clipPath>
+      <path id="vdr-runas" d="M350 350 m-268 0 a268 268 0 1 1 536 0 a268 268 0 1 1 -536 0"/>
+    </defs>
+  </svg>
+  <svg class="vdr-cielo" viewBox="0 0 700 700" aria-hidden="true">
+    <circle cx="350" cy="350" r="345" fill="url(#vdr-disco)"/>
+    <g fill="#cfc6b4">
+      <circle class="vdr-estrella" cx="150" cy="240" r="1"/>
+      <circle class="vdr-estrella" cx="560" cy="210" r=".9" style="animation-delay:1.5s"/>
+      <circle class="vdr-estrella" cx="140" cy="470" r=".8" style="animation-delay:3s"/>
+      <circle class="vdr-estrella" cx="575" cy="480" r="1" style="animation-delay:.7s"/>
+      <circle class="vdr-estrella" cx="350" cy="115" r=".8" style="animation-delay:2.2s"/>
+      <circle class="vdr-estrella" cx="350" cy="590" r=".9" style="animation-delay:4s"/>
+    </g>
+    <g opacity=".32" fill="none" stroke="#9c8a68">
+      <g class="vdr-giro1">
+        <circle cx="350" cy="350" r="300" stroke-width=".8"/>
+        <circle cx="350" cy="350" r="292" stroke-width=".4"/>
+        <circle cx="350" cy="350" r="250" stroke-width=".4"/>
+        <text font-size="13" fill="#9c8a68" stroke="none" letter-spacing="7" font-family="Georgia"><textPath href="#vdr-runas">ᚠᚢᚦᚨᚱᚲ ✦ ᚷᚹᚺᚾᛁᛃ ✦ ᛇᛈᛉᛊᛏᛒ ✦ ᛖᛗᛚᛜᛞᛟ ✦ ᚠᚢᚦᚨᚱᚲ ✦ ᚷᚹᚺᚾᛁᛃ ✦ ᛇᛈᛉᛊᛏᛒ ✦ ᛖᛗᛚᛜ ✦ ᚠᚢᚦᚨᚱᚲ ✦ ᚷᚹᚺᚾᛁᛃ ✦ ᛇᛈᛉᛊᛏᛒ ✦ ᛖᛗᛚᛜᛞᛟ ✦ ᚠᚢᚦᚨᚱᚲ ✦ ᚷᚹᚺᚾᛁᛃ ✦ ᛇᛈᛉᛊᛏᛒ</textPath></text>
+        <g fill="#9c8a68" stroke="none">
+          <path d="M350 44 l4 6 -4 6 -4 -6z"/>
+          <path d="M350 644 l4 6 -4 6 -4 -6z"/>
+          <path d="M44 350 l6 4 6 -4 -6 -4z"/>
+          <path d="M644 350 l6 4 6 -4 -6 -4z"/>
+        </g>
+      </g>
+      <g class="vdr-giro2">
+        <circle cx="350" cy="350" r="232" stroke-width=".6" stroke-dasharray="1 7"/>
+        <polygon stroke-width=".6" points="350,130 445.5,548.2 178,212.8 564.5,399 135.5,399 522,212.8 254.5,548.2"/>
+        <circle cx="350" cy="350" r="122" stroke-width=".5"/>
+        <g fill="#9c8a68" stroke="none">
+          <circle cx="350" cy="130" r="2.2"/><circle cx="522" cy="212.8" r="2.2"/>
+          <circle cx="564.5" cy="399" r="2.2"/><circle cx="445.5" cy="548.2" r="2.2"/>
+          <circle cx="254.5" cy="548.2" r="2.2"/><circle cx="135.5" cy="399" r="2.2"/>
+          <circle cx="178" cy="212.8" r="2.2"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+  <div class="vdr-par">
+    <div class="vdr-ojiva vdr-ojiva--a">
+      <svg viewBox="0 0 200 520">
+        <path fill="#09070a" d="M0.5 519.5 L0.5 200 A178 178 0 0 1 100 40 A178 178 0 0 1 199.5 200 L199.5 519.5 Z"/>
+        <g clip-path="url(#vdr-hueco-a)">
+          <image class="vdr-fija" href="https://i.pinimg.com/1200x/7a/52/a0/7a52a0f56b3252cb7d3ebc2f0329a822.jpg" x="-140" y="70" width="320" height="440" preserveAspectRatio="xMidYMid slice" transform="translate(200 0) scale(-1 1)" filter="url(#vdr-gris)"/>
+          <rect class="vdr-negro" width="200" height="520" fill="#050405" opacity="0"/>
+          <image class="vdr-gif" href="https://64.media.tumblr.com/269f4682c2282ed9e02ac6946bd7f991/6037782ac22ebd58-9c/s400x600/95047c077e14221926f1b7a3f111f318d0c164f2.gifv" x="14" y="240" width="230" height="310" preserveAspectRatio="xMidYMid slice" filter="url(#vdr-gif-bn-claro)" mask="url(#vdr-mascara-a)"/>
+          <rect width="200" height="520" fill="url(#vdr-vineta)"/>
+          <rect class="vdr-grano" width="200" height="520" filter="url(#vdr-ruido)"/>
+        </g>
+        <g class="vdr-apagada">
+          <path stroke-width="1" d="M0.5 519.5 L0.5 200 A178 178 0 0 1 100 40 A178 178 0 0 1 199.5 200 L199.5 519.5 Z"/>
+          <path stroke-width=".7" d="M10 510 L10 205 A165 165 0 0 1 100 58 A165 165 0 0 1 190 205 L190 510 Z"/>
+          <path stroke-width=".5" d="M14 506 L14 207 A158 158 0 0 1 100 66.4 A158 158 0 0 1 186 207 L186 506 Z"/>
+        </g>
+        <g class="vdr-trazo">
+          <path pathLength="1" stroke-width="1" d="M0.5 519.5 L0.5 200 A178 178 0 0 1 100 40 A178 178 0 0 1 199.5 200 L199.5 519.5 Z"/>
+          <path pathLength="1" stroke-width=".7" d="M10 510 L10 205 A165 165 0 0 1 100 58 A165 165 0 0 1 190 205 L190 510 Z"/>
+          <path pathLength="1" stroke-width=".5" d="M14 506 L14 207 A158 158 0 0 1 100 66.4 A158 158 0 0 1 186 207 L186 506 Z"/>
+        </g>
+      </svg>
+      <div class="vdr-cita">«Las estrellas reflejadas en su mirada la convertían en una pintura, en una gran hechicera, más grande que cualquier retrato colgado en Amarus.»</div>
+    </div>
+    <div class="vdr-ojiva vdr-ojiva--b">
+      <svg viewBox="0 0 200 520">
+        <path transform="translate(0 520) scale(1 -1)" fill="#07080a" d="M0.5 519.5 L0.5 200 A178 178 0 0 1 100 40 A178 178 0 0 1 199.5 200 L199.5 519.5 Z"/>
+        <g clip-path="url(#vdr-hueco-b)">
+          <image class="vdr-fija" href="https://i.pinimg.com/736x/fc/2f/fd/fc2ffddf551d38c850c15c0832a71500.jpg" x="10" y="0" width="180" height="468" preserveAspectRatio="xMidYMid slice" transform="translate(200 0) scale(-1 1)" filter="url(#vdr-gris-b)"/>
+          <rect class="vdr-negro" width="200" height="520" fill="#050405" opacity="0"/>
+          <image class="vdr-gif" href="https://64.media.tumblr.com/3576c18f6740dd25599809c7b3dec9c3/tumblr_pxmulveKgU1rbmid4o4_250.gif" x="0" y="10" width="200" height="280" preserveAspectRatio="xMidYMid slice" filter="url(#vdr-gif-bn)" mask="url(#vdr-mascara-b)"/>
+          <rect width="200" height="520" fill="url(#vdr-vineta)"/>
+          <rect class="vdr-grano" width="200" height="520" filter="url(#vdr-ruido)"/>
+        </g>
+        <g transform="translate(0 520) scale(1 -1)">
+          <g class="vdr-apagada">
+            <path stroke-width="1" d="M0.5 519.5 L0.5 200 A178 178 0 0 1 100 40 A178 178 0 0 1 199.5 200 L199.5 519.5 Z"/>
+            <path stroke-width=".7" d="M10 510 L10 205 A165 165 0 0 1 100 58 A165 165 0 0 1 190 205 L190 510 Z"/>
+            <path stroke-width=".5" d="M14 506 L14 207 A158 158 0 0 1 100 66.4 A158 158 0 0 1 186 207 L186 506 Z"/>
+          </g>
+          <g class="vdr-trazo">
+            <path pathLength="1" stroke-width="1" d="M0.5 519.5 L0.5 200 A178 178 0 0 1 100 40 A178 178 0 0 1 199.5 200 L199.5 519.5 Z"/>
+            <path pathLength="1" stroke-width=".7" d="M10 510 L10 205 A165 165 0 0 1 100 58 A165 165 0 0 1 190 205 L190 510 Z"/>
+            <path pathLength="1" stroke-width=".5" d="M14 506 L14 207 A158 158 0 0 1 100 66.4 A158 158 0 0 1 186 207 L186 506 Z"/>
+          </g>
+        </g>
+      </svg>
+      <div class="vdr-cita">«Portia Iralien centelleaba con la soberbia suficiente para desafiar a un dios. Su luz era capaz de arponear a una sirena desnortada para arrebatársela de las garras a la propia Seldrae.»</div>
+    </div>
+  </div>
+</div>
