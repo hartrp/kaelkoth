@@ -15,7 +15,7 @@
   --vdr-ancho: 170px;
   --vdr-desnivel: 115px;
   --vdr-separacion: 12px;
-  --vdr-disco: 540px;
+  --vdr-disco: 580px;
 
   position: relative;
   overflow: hidden;
@@ -60,7 +60,7 @@
 .vdr-gif { opacity: 0; transition: opacity .8s .2s; }
 .vdr-ojiva:hover .vdr-gif { opacity: 1; }
 .vdr-grano { opacity: .32; transition: opacity .8s; }
-.vdr-ojiva:hover .vdr-grano { opacity: .25; }
+.vdr-ojiva:hover .vdr-grano { opacity: .28; }
 
 
 .vdr-apagada { fill: none; stroke: var(--vdr-apagada); }
@@ -96,3 +96,8 @@
 .vdr-ojiva:hover .vdr-cita { opacity: 1; transform: none; }
 .vdr-ojiva--a .vdr-cita { top: 15%; bottom: 47%; color: var(--vdr-cita-a); }
 .vdr-ojiva--b .vdr-cita { top: 47%; bottom: 15%; color: var(--vdr-cita-b); }
+
+
+.vdr { background: radial-gradient(circle at center, #0b0a0e 0, #08070a calc(var(--vdr-disco) * .4), transparent calc(var(--vdr-disco) * .5)); }
+.vdr-cielo { z-index: 2; }
+.vdr-cielo > circle:first-child { display: none; }
