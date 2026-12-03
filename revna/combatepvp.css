@@ -1,5 +1,5 @@
 .KA_pvp {
-  width: 540px;
+  width: 560px;
   max-width: 100%;
   margin: 0 auto;
   background: url(https://i.pinimg.com/736x/0c/7e/a2/0c7ea2f813e82371471bb1011fc25fd9.jpg) center center / cover no-repeat;
@@ -321,25 +321,26 @@ ko .KA_pvp_hab_t tag {
 }
 
 .KA_pvp_dado {
-  min-width: 72px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  min-width: 76px;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
   padding-right: 12px;
   border-right: 1px solid #1e1e1e;
 }
 
 .KA_pvp_dado dado {
   position: relative;
-  top: 5px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  top: 7px;
+  align-self: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   font-family: 'Highborne';
   font-size: 36px;
-  line-height: 0.7;
+  line-height: 0.65;
   color: transparent;
   -webkit-text-stroke: .6px var(--turn);
   text-shadow: 1px 1px 0px #abaaaa, 0 2px 5px #000;
@@ -352,7 +353,7 @@ ko .KA_pvp_hab_t tag {
   text-transform: uppercase;
   letter-spacing: .7px;
   color: #777;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .KA_pvp_log {
@@ -370,7 +371,7 @@ ko .KA_pvp_hab_t tag {
 .KA_pvp_tramo b {
   font-family: "Gideon Roman", serif;
   font-style: normal;
-  font-size: 11.5px;
+  font-size: 12.5px;
   text-transform: uppercase;
   letter-spacing: 1.2px;
   color: var(--turn);
