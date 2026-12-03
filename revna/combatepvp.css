@@ -1,5 +1,5 @@
 .KA_pvp {
-  width: 580px;
+  width: 560px !important;
   max-width: 100%;
   margin: 0 auto;
   background: url(https://i.pinimg.com/736x/0c/7e/a2/0c7ea2f813e82371471bb1011fc25fd9.jpg) center center / cover no-repeat;
@@ -212,6 +212,7 @@
 .KA_pvp_hab_t i {
   font-size: 12px;
   color: #666;
+  flex-shrink: 0;
 }
 
 .KA_pvp_hab_t b {
@@ -222,12 +223,17 @@
   color: #bdbdbd;
   font-weight: normal;
   flex: 1;
+  min-width: 0;
 }
 
 .KA_pvp_hab_t tag {
-  flex: 0 0 auto;
-  width: auto;
-  display: inline-flex;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  align-self: center !important;
+  white-space: nowrap !important;
+  width: fit-content !important;
+  max-width: none !important;
+  display: inline-flex !important;
   align-items: center;
   background: #0d0d0d;
   border: 1px solid #262626;
@@ -265,6 +271,11 @@ on .KA_pvp_hab_t b {
 }
 
 on .KA_pvp_hab_t tag {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  align-self: center !important;
+  white-space: nowrap !important;
+  width: fit-content !important;
   background: var(--c);
   border-color: var(--c);
   color: #0b0b0b;
@@ -321,7 +332,7 @@ ko .KA_pvp_hab_t tag {
 }
 
 .KA_pvp_dado {
-  min-width: 76px;
+  min-width: 82px;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -332,15 +343,15 @@ ko .KA_pvp_hab_t tag {
 }
 
 .KA_pvp_dado dado {
-  position: relative;
-  top: 7px;
+  position: static;
+  margin-top: 12px;
   align-self: center !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   font-family: 'Highborne';
-  font-size: 36px;
-  line-height: 0.65;
+  font-size: 42px;
+  line-height: 0.75;
   color: transparent;
   -webkit-text-stroke: .6px var(--turn);
   text-shadow: 1px 1px 0px #abaaaa, 0 2px 5px #000;
@@ -349,11 +360,11 @@ ko .KA_pvp_hab_t tag {
 .KA_pvp_dado span {
   display: block;
   font-family: "Gideon Roman", serif;
-  font-size: 8px;
+  font-size: 9.5px;
   text-transform: uppercase;
   letter-spacing: .7px;
   color: #777;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .KA_pvp_log {
@@ -446,7 +457,9 @@ ko .KA_pvp_hab_t tag {
 .KA_pvp_res.pifia .KA_pvp_tramo b { color: #d45d5d; }
 
 .KA_pvp_rules {
-  margin-top: 8px;
+  width: 100%;
+  max-width: 440px;
+  margin: 8px auto 0;
   background: rgba(5, 5, 5, 0.65);
   border: 1px solid #181818;
 }
