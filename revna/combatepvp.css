@@ -28,7 +28,6 @@
   z-index: 2;
 }
 
-/* CABECERA DE RONDA */
 .KA_pvp_top {
   display: flex;
   align-items: center;
@@ -43,15 +42,15 @@
 }
 
 .KA_pvp_ronda {
-  font-family: "Fondamento", cursive;
-  font-style: italic;
-  font-size: 14px;
+  font-family: "Gideon Roman", serif;
+  font-style: normal;
+  font-size: 9.5px;
+  text-transform: uppercase;
   color: #abaaaa;
-  letter-spacing: 0.5px;
+  letter-spacing: 1.5px;
   text-shadow: 1px 1px 2px #000;
 }
 
-/* COLUMNAS 1 VS 1 */
 .KA_pvp_cols {
   display: flex;
   gap: 12px;
@@ -70,7 +69,6 @@
 .KA_pvp_card.p1 { --c: var(--p1); }
 .KA_pvp_card.p2 { --c: var(--p2); }
 
-/* CABECERA DE PERSONAJE (ESPEJADA EN P2) */
 .KA_pvp_head {
   height: 84px;
   border-bottom: 1px solid #1a1a1a;
@@ -137,7 +135,6 @@
   filter: grayscale(95%) brightness(52%) contrast(106%);
 }
 
-/* ESPEJO PARA P2 (FOTO A LA IZQUIERDA) */
 .KA_pvp_card.p2 .KA_pvp_foto {
   right: auto;
   left: 0;
@@ -147,7 +144,6 @@
   clip-path: polygon(0% 0%, 75% 0%, 100% 100%, 0% 100%);
 }
 
-/* VIDAS CON CORAZONES */
 .KA_pvp_hp {
   display: flex;
   align-items: center;
@@ -185,7 +181,6 @@
   letter-spacing: 1px;
 }
 
-/* HABILIDADES Y ESTADOS <on> / <ko> */
 .KA_pvp_habs {
   padding: 12px;
   display: flex;
@@ -229,6 +224,10 @@
 }
 
 .KA_pvp_hab_t tag {
+  flex: 0 0 auto;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
   background: #0d0d0d;
   border: 1px solid #262626;
   color: #888;
@@ -250,7 +249,6 @@
   text-shadow: 1px 1px 1px #000;
 }
 
-/* <on> HABILIDAD ACTIVADA ESTE TURNO */
 on .KA_pvp_hab {
   border-color: var(--c);
   background: linear-gradient(135deg, rgba(18, 18, 18, 0.85), rgba(5, 5, 5, 0.85));
@@ -276,7 +274,6 @@ on .KA_pvp_hab p {
   color: #b5b5b5;
 }
 
-/* <ko> HABILIDAD ACTIVA AGOTADA */
 ko .KA_pvp_hab {
   opacity: 0.32;
   filter: grayscale(100%);
@@ -292,7 +289,6 @@ ko .KA_pvp_hab_t tag {
   color: #555;
 }
 
-/* === PASIVA BLOQUEADA (<bloqueada>) === */
 .KA_pvp_habs bloqueada { display: block; }
 .KA_pvp_habs bloqueada .KA_pvp_hab {
   opacity: .55;
@@ -312,7 +308,6 @@ ko .KA_pvp_hab_t tag {
   border-color: #9e3a3a;
 }
 
-/* CONSOLA INFERIOR DE RESOLUCIÓN */
 .KA_pvp_res {
   margin-top: 12px;
   background: rgba(5, 5, 5, 0.78);
@@ -326,19 +321,26 @@ ko .KA_pvp_hab_t tag {
 
 .KA_pvp_dado {
   min-width: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   padding-right: 16px;
   border-right: 1px solid #1e1e1e;
 }
 
 .KA_pvp_dado dado {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: 'Highborne';
   font-size: 40px;
-  line-height: 85%;
+  line-height: 1;
   color: transparent;
   -webkit-text-stroke: .6px var(--turn);
   text-shadow: 1px 1px 0px #abaaaa, 0 2px 5px #000;
+  padding-top: 4px;
 }
 
 .KA_pvp_dado span {
@@ -359,20 +361,26 @@ ko .KA_pvp_hab_t tag {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
   margin-bottom: 6px;
 }
 
 .KA_pvp_tramo b {
-  font-family: "Fondamento", cursive;
-  font-style: italic;
-  font-size: 14px;
+  font-family: "Gideon Roman", serif;
+  font-style: normal;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
   color: var(--turn);
   font-weight: normal;
   text-shadow: 1px 1px 2px #000;
 }
 
 .KA_pvp_tramo tag {
+  flex: 0 0 auto;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
   background: #0d0d0d;
   border: 1px solid #262626;
   color: #888;
@@ -384,6 +392,8 @@ ko .KA_pvp_hab_t tag {
 }
 
 .KA_pvp_hab_act {
+  flex: 0 0 auto;
+  width: auto;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -412,7 +422,6 @@ ko .KA_pvp_hab_t tag {
   text-shadow: 1px 1px 2px #000;
 }
 
-/* === DESTACAR CONSOLA EN CRÍTICO / PIFIA === */
 .KA_pvp_res.crit {
   border-color: #c8a252;
   box-shadow: inset 0 0 18px rgba(200, 162, 82, .14);
@@ -427,7 +436,6 @@ ko .KA_pvp_hab_t tag {
 .KA_pvp_res.pifia dado,
 .KA_pvp_res.pifia .KA_pvp_tramo b { color: #d45d5d; }
 
-/* DESPLEGABLE DE NORMAS DEL SISTEMA */
 .KA_pvp_rules {
   margin-top: 10px;
   background: rgba(5, 5, 5, 0.65);
@@ -527,7 +535,6 @@ ko .KA_pvp_hab_t tag {
   font-weight: normal;
 }
 
-/* === PIE DE BONUS / MALUS (NEUTRO, SIN CONFLICTO DE FACCIONES) === */
 .KA_pvp_mod {
   margin-top: auto;
   padding: 6px 12px;
@@ -537,9 +544,14 @@ ko .KA_pvp_hab_t tag {
   align-items: center;
   justify-content: flex-end;
   gap: 5px;
+  flex-wrap: wrap;
 }
 
 .KA_pvp_mod span {
+  flex: 0 0 auto;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
   font-family: "Cinzel", serif;
   font-size: 7.5px;
   letter-spacing: 0.5px;
@@ -553,7 +565,6 @@ ko .KA_pvp_hab_t tag {
   transition: all .3s ease;
 }
 
-/* Activo */
 .KA_pvp_mod span.on {
   background: rgba(255, 255, 255, 0.05);
   border-color: #4a4a4a;
