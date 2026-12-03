@@ -1,0 +1,561 @@
+.KA_pvp {
+  width: 560px;
+  margin: 0 auto;
+  background: url(https://i.pinimg.com/736x/0c/7e/a2/0c7ea2f813e82371471bb1011fc25fd9.jpg) center center / cover no-repeat;
+  border: 1px solid #1a1a1a;
+  padding: 24px 22px 20px;
+  position: relative;
+  box-sizing: border-box;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.85);
+}
+
+.KA_pvp * { box-sizing: border-box; }
+
+.KA_pvp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: grayscale(100%) brightness(85%) contrast(96%);
+  -webkit-backdrop-filter: grayscale(100%) brightness(55%) contrast(96%);
+  background-color: rgba(8, 8, 8, 0.8);
+  mix-blend-mode: multiply;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.KA_pvp > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* CABECERA DE RONDA */
+.KA_pvp_top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.KA_pvp_top .linea {
+  height: 1px;
+  flex-grow: 1;
+  background: linear-gradient(to right, transparent, #2a2a2a, transparent);
+}
+
+.KA_pvp_ronda {
+  font-family: "Fondamento", cursive;
+  font-style: italic;
+  font-size: 14px;
+  color: #abaaaa;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 2px #000;
+}
+
+/* COLUMNAS 1 VS 1 */
+.KA_pvp_cols {
+  display: flex;
+  gap: 12px;
+}
+
+.KA_pvp_card {
+  flex: 1;
+  min-width: 0;
+  background: rgba(8, 8, 8, 0.55);
+  border: 1px solid #1a1a1a;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.7);
+  display: flex;
+  flex-direction: column;
+}
+
+.KA_pvp_card.p1 { --c: var(--p1); }
+.KA_pvp_card.p2 { --c: var(--p2); }
+
+/* CABECERA DE PERSONAJE (ESPEJADA EN P2) */
+.KA_pvp_head {
+  height: 84px;
+  border-bottom: 1px solid #1a1a1a;
+  background: linear-gradient(80deg, transparent 0%, rgba(0,0,0,0.55) 55%, transparent 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.KA_pvp_card.p2 .KA_pvp_head {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.KA_pvp_id {
+  position: relative;
+  z-index: 2;
+  max-width: 62%;
+}
+
+.KA_pvp_id t {
+  display: block;
+  font-family: 'Highborne';
+  color: transparent;
+  -webkit-text-stroke: .5px var(--c);
+  text-shadow: 1px 1px 0px #abaaaa, 0 2px 4px #000;
+  font-size: 30px;
+  line-height: 95%;
+}
+
+.KA_pvp_id span {
+  display: block;
+  font-family: "Gideon Roman", serif;
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: #abaaaa;
+  text-shadow: 1px 1px 1px #000;
+  margin-top: 4px;
+}
+
+.KA_pvp_foto {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 105px;
+  height: 84px;
+  z-index: 1;
+}
+
+.KA_pvp_foto img {
+  width: 120px;
+  height: 84px;
+  clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+  object-fit: cover;
+  object-position: center 20%;
+  filter: grayscale(5%) brightness(78%) contrast(108%);
+  transition: filter 0.4s ease;
+}
+
+.KA_pvp_card:hover .KA_pvp_foto img {
+  filter: grayscale(95%) brightness(52%) contrast(106%);
+}
+
+/* ESPEJO PARA P2 (FOTO A LA IZQUIERDA) */
+.KA_pvp_card.p2 .KA_pvp_foto {
+  right: auto;
+  left: 0;
+}
+
+.KA_pvp_card.p2 .KA_pvp_foto img {
+  clip-path: polygon(0% 0%, 75% 0%, 100% 100%, 0% 100%);
+}
+
+/* VIDAS CON CORAZONES */
+.KA_pvp_hp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid #161616;
+  background: rgba(5, 5, 5, 0.55);
+}
+
+.KA_pvp_card.p2 .KA_pvp_hp {
+  flex-direction: row-reverse;
+}
+
+.KA_pvp_hearts {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.KA_pvp_hearts i {
+  font-size: 13px;
+  color: #2b2b2b;
+  transition: color .3s ease;
+}
+
+.KA_pvp_hearts i.on {
+  color: var(--c);
+  text-shadow: 0 0 6px rgba(0,0,0,0.9);
+}
+
+.KA_pvp_hp span {
+  font-family: "Cinzel", serif;
+  font-size: 9px;
+  color: #777;
+  letter-spacing: 1px;
+}
+
+/* HABILIDADES Y ESTADOS <on> / <ko> */
+.KA_pvp_habs {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.KA_pvp_habs on,
+.KA_pvp_habs ko {
+  display: block;
+}
+
+.KA_pvp_hab {
+  background: rgba(5, 5, 5, 0.72);
+  border: 1px solid #181818;
+  padding: 9px 10px;
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.8);
+  transition: all .3s ease;
+}
+
+.KA_pvp_hab_t {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.KA_pvp_hab_t i {
+  font-size: 13px;
+  color: #666;
+}
+
+.KA_pvp_hab_t b {
+  font-family: "Gideon Roman", serif;
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: #bdbdbd;
+  font-weight: normal;
+  flex: 1;
+}
+
+.KA_pvp_hab_t tag {
+  background: #0d0d0d;
+  border: 1px solid #262626;
+  color: #888;
+  font-family: "Cinzel", serif;
+  font-size: 7px;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 1px;
+  line-height: 1.1;
+}
+
+.KA_pvp_hab p {
+  margin: 0;
+  font-family: "Gideon Roman", serif;
+  font-size: 10px;
+  color: #8c8c8c;
+  line-height: 140%;
+  text-align: justify;
+  text-shadow: 1px 1px 1px #000;
+}
+
+/* <on> HABILIDAD ACTIVADA ESTE TURNO */
+on .KA_pvp_hab {
+  border-color: var(--c);
+  background: linear-gradient(135deg, rgba(18, 18, 18, 0.85), rgba(5, 5, 5, 0.85));
+  box-shadow: inset 0 0 14px rgba(0,0,0,0.85), 0 0 8px rgba(0,0,0,0.5);
+}
+
+on .KA_pvp_hab_t i {
+  color: var(--c);
+}
+
+on .KA_pvp_hab_t b {
+  color: #ececec;
+}
+
+on .KA_pvp_hab_t tag {
+  background: var(--c);
+  border-color: var(--c);
+  color: #0b0b0b;
+  font-weight: 700;
+}
+
+on .KA_pvp_hab p {
+  color: #b5b5b5;
+}
+
+/* <ko> HABILIDAD ACTIVA AGOTADA */
+ko .KA_pvp_hab {
+  opacity: 0.32;
+  filter: grayscale(100%);
+}
+
+ko .KA_pvp_hab_t b {
+  text-decoration: line-through;
+  color: #777;
+}
+
+ko .KA_pvp_hab_t tag {
+  border-color: #222;
+  color: #555;
+}
+
+/* === PASIVA BLOQUEADA (<bloqueada>) === */
+.KA_pvp_habs bloqueada { display: block; }
+.KA_pvp_habs bloqueada .KA_pvp_hab {
+  opacity: .55;
+  border: 1px dashed #9e3a3a;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(158, 58, 58, .08),
+    rgba(158, 58, 58, .08) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+.KA_pvp_habs bloqueada .KA_pvp_hab_t b { text-decoration: line-through; }
+.KA_pvp_habs bloqueada .KA_pvp_hab_t tag {
+  background: #7c2626;
+  color: #f3e5e5;
+  border-color: #9e3a3a;
+}
+
+/* CONSOLA INFERIOR DE RESOLUCIÓN */
+.KA_pvp_res {
+  margin-top: 12px;
+  background: rgba(5, 5, 5, 0.78);
+  border: 1px solid #1a1a1a;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.85);
+}
+
+.KA_pvp_dado {
+  min-width: 92px;
+  text-align: center;
+  padding-right: 16px;
+  border-right: 1px solid #1e1e1e;
+}
+
+.KA_pvp_dado dado {
+  display: block;
+  font-family: 'Highborne';
+  font-size: 40px;
+  line-height: 85%;
+  color: transparent;
+  -webkit-text-stroke: .6px var(--turn);
+  text-shadow: 1px 1px 0px #abaaaa, 0 2px 5px #000;
+}
+
+.KA_pvp_dado span {
+  display: block;
+  font-family: "Gideon Roman", serif;
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: #777;
+  margin-top: 5px;
+}
+
+.KA_pvp_log {
+  flex: 1;
+}
+
+.KA_pvp_tramo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.KA_pvp_tramo b {
+  font-family: "Fondamento", cursive;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--turn);
+  font-weight: normal;
+  text-shadow: 1px 1px 2px #000;
+}
+
+.KA_pvp_tramo tag {
+  background: #0d0d0d;
+  border: 1px solid #262626;
+  color: #888;
+  font-family: "Cinzel", serif;
+  font-size: 7.5px;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  letter-spacing: .5px;
+}
+
+.KA_pvp_hab_act {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #0d0d0d;
+  border: 1px solid var(--turn);
+  color: #d4d4d4;
+  font-family: "Cinzel", serif;
+  font-size: 7.5px;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  letter-spacing: .5px;
+}
+
+.KA_pvp_hab_act i {
+  color: var(--turn);
+  font-size: 10px;
+}
+
+.KA_pvp_log p {
+  margin: 0;
+  font-family: "Gideon Roman", serif;
+  font-size: 10px;
+  color: #a3a3a3;
+  line-height: 150%;
+  text-align: justify;
+  text-shadow: 1px 1px 2px #000;
+}
+
+/* === DESTACAR CONSOLA EN CRÍTICO / PIFIA === */
+.KA_pvp_res.crit {
+  border-color: #c8a252;
+  box-shadow: inset 0 0 18px rgba(200, 162, 82, .14);
+}
+.KA_pvp_res.crit dado,
+.KA_pvp_res.crit .KA_pvp_tramo b { color: #e2be6c; }
+
+.KA_pvp_res.pifia {
+  border-color: #9e3a3a;
+  box-shadow: inset 0 0 18px rgba(158, 58, 58, .18);
+}
+.KA_pvp_res.pifia dado,
+.KA_pvp_res.pifia .KA_pvp_tramo b { color: #d45d5d; }
+
+/* DESPLEGABLE DE NORMAS DEL SISTEMA */
+.KA_pvp_rules {
+  margin-top: 10px;
+  background: rgba(5, 5, 5, 0.65);
+  border: 1px solid #181818;
+}
+
+.KA_pvp_rules summary {
+  list-style: none;
+  cursor: pointer;
+  text-align: center;
+  padding: 8px 12px;
+  font-family: "Gideon Roman", serif;
+  font-size: 8.5px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #777;
+  transition: color .3s ease;
+}
+
+.KA_pvp_rules summary::-webkit-details-marker {
+  display: none;
+}
+
+.KA_pvp_rules summary:hover,
+.KA_pvp_rules[open] summary {
+  color: #abaaaa;
+}
+
+.KA_pvp_rules_box {
+  padding: 12px 14px 14px;
+  border-top: 1px solid #161616;
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.8);
+}
+
+.KA_pvp_rules_grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.KA_pvp_rules_ext {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.KA_pvp_rules_grid div,
+.KA_pvp_rules_ext div {
+  background: rgba(10, 10, 10, 0.7);
+  border: 1px solid #1a1a1a;
+  padding: 8px;
+  text-align: center;
+}
+
+.KA_pvp_rules_grid b,
+.KA_pvp_rules_ext b {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-size: 8px;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: #c8c8c8;
+  margin-bottom: 4px;
+}
+
+.KA_pvp_rules_grid b i,
+.KA_pvp_rules_ext b i {
+  margin-right: 4px;
+  opacity: .85;
+}
+
+.KA_pvp_rules_ext .pifia i { color: #d45d5d; }
+.KA_pvp_rules_ext .crit i  { color: #e2be6c; }
+
+.KA_pvp_rules_grid span,
+.KA_pvp_rules_ext span {
+  display: block;
+  font-family: "Gideon Roman", serif;
+  font-size: 9.5px;
+  line-height: 135%;
+  color: #888;
+}
+
+.KA_pvp_rules_box p {
+  margin: 0;
+  font-family: "Gideon Roman", serif;
+  font-size: 9.5px;
+  line-height: 145%;
+  color: #888;
+  text-align: center;
+}
+
+.KA_pvp_rules_box p b {
+  color: #bbb;
+  font-weight: normal;
+}
+
+/* === PIE DE BONUS / MALUS (NEUTRO, SIN CONFLICTO DE FACCIONES) === */
+.KA_pvp_mod {
+  margin-top: auto;
+  padding: 6px 12px;
+  border-top: 1px solid #161616;
+  background: rgba(5, 5, 5, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.KA_pvp_mod span {
+  font-family: "Cinzel", serif;
+  font-size: 7.5px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 5px;
+  border-radius: 1px;
+  border: 1px solid #1a1a1a;
+  background: #0a0a0a;
+  color: #3a3a3a;
+  line-height: 1.1;
+  transition: all .3s ease;
+}
+
+/* Activo */
+.KA_pvp_mod span.on {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: #4a4a4a;
+  color: #a8a8a8;
+}
