@@ -337,11 +337,11 @@ ko .KA_pvp_hab_t tag {
   justify-content: center;
   font-family: 'Highborne';
   font-size: 36px;
-  line-height: 1;
+  line-height: 0.75;
   color: transparent;
   -webkit-text-stroke: .6px var(--turn);
   text-shadow: 1px 1px 0px #abaaaa, 0 2px 5px #000;
-  padding-top: 3px;
+  padding-top: 8px;
 }
 
 .KA_pvp_dado span {
@@ -363,7 +363,7 @@ ko .KA_pvp_hab_t tag {
   align-items: center;
   flex-wrap: wrap;
   gap: 5px;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .KA_pvp_tramo b {
@@ -378,25 +378,30 @@ ko .KA_pvp_hab_t tag {
 }
 
 .KA_pvp_tramo tag {
-  flex: 0 0 auto;
-  width: auto;
-  display: inline-flex;
-  align-items: center;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
   background: #0d0d0d;
   border: 1px solid #262626;
   color: #888;
   font-family: "Cinzel", serif;
   font-size: 7px;
   text-transform: uppercase;
-  padding: 2px 5px;
+  padding: 2px 6px !important;
   letter-spacing: .5px;
+  line-height: 1.2 !important;
 }
 
 .KA_pvp_hab_act {
-  flex: 0 0 auto;
-  width: auto;
-  display: inline-flex;
-  align-items: center;
+  flex: 0 0 auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
   gap: 4px;
   background: #0d0d0d;
   border: 1px solid var(--turn);
@@ -404,8 +409,9 @@ ko .KA_pvp_hab_t tag {
   font-family: "Cinzel", serif;
   font-size: 7px;
   text-transform: uppercase;
-  padding: 2px 5px;
+  padding: 2px 6px !important;
   letter-spacing: .5px;
+  line-height: 1.2 !important;
 }
 
 .KA_pvp_hab_act i {
