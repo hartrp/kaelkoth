@@ -1,6 +1,6 @@
 .KA_pvp {
-  width: 580px !important;
-  min-width: 580px !important;
+  width: 560px !important;
+  min-width: 560px !important;
   max-width: none !important;
   margin: 0 auto !important;
   background: url(https://i.pinimg.com/736x/0c/7e/a2/0c7ea2f813e82371471bb1011fc25fd9.jpg) center center / cover no-repeat;
@@ -357,7 +357,7 @@ ko .KA_pvp_hab_t tag {
 .KA_pvp_dado dado {
   position: static;
   margin: 8px 0 0 0 !important;
-  padding: 6px 0 2px !important;
+  padding: 6px 0 0 !important;
   align-self: center !important;
   display: inline-flex !important;
   align-items: center !important;
@@ -377,7 +377,9 @@ ko .KA_pvp_hab_t tag {
   text-transform: uppercase;
   letter-spacing: .7px;
   color: #777;
-  margin-top: 3px;
+  margin: -4px 0 0 0 !important;
+  padding: 0 !important;
+  line-height: 1.1 !important;
 }
 
 .KA_pvp_log {
