@@ -1,5 +1,6 @@
+@import url('https://hartrp.github.io/gameicons-font/css/game-icons.css');
+
 .KA_pvp {
-  width: 540px !important;
   min-width: 540px !important;
   max-width: none !important;
   margin: 0 auto !important;
@@ -418,7 +419,27 @@ ko .KA_pvp_hab_t tag {
 }
 
 .KA_pvp_res.impacto .KA_pvp_tramo b::after { content: "Impacto"; }
-.KA_pvp_res.contra .KA_pvp_tramo b::after { content: "Contraataque"; font-size: 15px; letter-spacing: 0; }
+.KA_pvp_res.contra .KA_pvp_tramo b::after { content: "Contra\A ataque"; white-space: pre; display: block; font-size: 17px; line-height: 1 !important; letter-spacing: .5px; }
+
+.KA_pvp_res.impacto { --g: "\e248"; }
+.KA_pvp_res.contra { --g: "\e253"; }
+.KA_pvp_res.choque { --g: "\e41b"; }
+
+.KA_pvp_res.impacto .KA_pvp_dado::before,
+.KA_pvp_res.contra .KA_pvp_dado::before,
+.KA_pvp_res.choque .KA_pvp_dado::before {
+  content: var(--g);
+  font-family: game-icons;
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-60%, -50%);
+  font-size: 70px;
+  line-height: 1;
+  color: var(--turn);
+  opacity: .13;
+  pointer-events: none;
+}
 .KA_pvp_res.choque .KA_pvp_tramo b::after { content: "Choque"; }
 
 .KA_pvp_dado dado {
