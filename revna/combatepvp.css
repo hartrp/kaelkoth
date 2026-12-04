@@ -333,18 +333,6 @@ ko .KA_pvp_hab_t tag {
   color: #555;
 }
 
-off .KA_pvp_hab {
-  opacity: 0.55;
-  filter: grayscale(60%);
-}
-
-off .KA_pvp_hab_t b {
-  color: #8a8a8a;
-}
-
-off .KA_pvp_hab_t tag {
-  color: #666;
-}
 
 .KA_pvp_habs bloqueada { display: block; }
 .KA_pvp_habs bloqueada .KA_pvp_hab {
