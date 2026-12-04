@@ -146,31 +146,12 @@
   isolation: isolate;
 }
 
-.KA_pvp_foto::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 110px;
-  height: 76px;
-  background: var(--c);
-  mix-blend-mode: multiply;
-  clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
-  opacity: .9;
-  pointer-events: none;
-}
-
-.KA_pvp_card.p2 .KA_pvp_foto::after {
-  clip-path: polygon(0% 0%, 75% 0%, 100% 100%, 0% 100%);
-}
-
 .KA_pvp_foto img {
   width: 110px;
   height: 76px;
   clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
   object-fit: cover;
   object-position: center 20%;
-  filter: grayscale(100%) brightness(90%) contrast(96%);
 }
 
 .KA_pvp_card.p2 .KA_pvp_foto {
