@@ -99,9 +99,9 @@
 .KA_pvp_id t {
   display: block;
   font-family: 'Highborne';
-  color: transparent;
-  -webkit-text-stroke: .5px var(--c);
-  text-shadow: 1px 1px 0px #abaaaa, 0 2px 4px #000;
+  color: var(--c);
+  -webkit-text-stroke: 0;
+  text-shadow: 1px 1px 2px #000;
   font-size: 28px;
   line-height: 1.1 !important;
   margin: 0 !important;
@@ -136,9 +136,7 @@
   clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
   object-fit: cover;
   object-position: center 20%;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 40%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 40%);
-  filter: grayscale(35%) brightness(64%) contrast(106%);
+  filter: grayscale(35%) brightness(64%) contrast(96%);
   transition: filter 0.4s ease;
 }
 
@@ -153,8 +151,6 @@
 
 .KA_pvp_card.p2 .KA_pvp_foto img {
   clip-path: polygon(0% 0%, 75% 0%, 100% 100%, 0% 100%);
-  -webkit-mask-image: linear-gradient(to left, transparent 0%, #000 40%);
-  mask-image: linear-gradient(to left, transparent 0%, #000 40%);
 }
 
 .KA_pvp_hp {
