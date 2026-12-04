@@ -412,7 +412,7 @@ ko .KA_pvp_hab_t tag {
 .KA_pvp_tramo b {
   position: absolute !important;
   left: 12px;
-  bottom: 11px;
+  bottom: 15px;
   width: 89px;
   text-align: center;
   line-height: 1.1 !important;
