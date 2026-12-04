@@ -434,6 +434,9 @@ ko .KA_pvp_hab_t tag {
 
 .KA_pvp_log {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .KA_pvp_tramo {
@@ -441,7 +444,12 @@ ko .KA_pvp_hab_t tag {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 5px;
+  margin: 0 !important;
+}
+
+.KA_pvp_tramo tag,
+.KA_pvp_hab_act {
+  display: none !important;
 }
 
 .KA_pvp_tramo b {
@@ -510,9 +518,9 @@ ko .KA_pvp_hab_t tag {
 .KA_pvp_log p {
   margin: 0;
   font-family: "Gideon Roman", serif;
-  font-size: 11px;
+  font-size: 12px;
   color: #a3a3a3;
-  line-height: 140%;
+  line-height: 145%;
   text-align: justify;
   text-shadow: 1px 1px 2px #000;
 }
