@@ -415,13 +415,13 @@ ko .KA_pvp_hab_t tag {
 .KA_pvp_res.impacto .KA_pvp_tramo b::after,
 .KA_pvp_res.contra .KA_pvp_tramo b::after,
 .KA_pvp_res.choque .KA_pvp_tramo b::after {
-  font-size: 20px;
-  letter-spacing: .5px;
+  font-size: 17px;
+  letter-spacing: 0;
 }
 
 .KA_pvp_res.contra .KA_pvp_tramo b { left: 5px !important; width: 103px !important; white-space: nowrap; }
 .KA_pvp_res.impacto .KA_pvp_tramo b::after { content: "Impacto"; }
-.KA_pvp_res.contra .KA_pvp_tramo b::after { content: "Contraataque"; font-size: 17px; letter-spacing: 0; }
+.KA_pvp_res.contra .KA_pvp_tramo b::after { content: "Contraataque"; }
 
 .KA_pvp_res.impacto { --g: "\e248"; }
 .KA_pvp_res.contra { --g: "\e253"; }
