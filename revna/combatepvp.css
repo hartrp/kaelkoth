@@ -248,12 +248,15 @@
   border: 1px solid #262626;
   color: #888;
   font-family: "Cinzel", serif;
-  font-size: 8px;
+  font-size: 8px !important;
   font-weight: 400;
   text-transform: uppercase;
-  padding: 2px 5px;
+  padding: 2px 5px !important;
+  margin: 0 !important;
+  letter-spacing: 0 !important;
+  box-sizing: border-box !important;
   border-radius: 1px;
-  line-height: 1.1;
+  line-height: 1.1 !important;
 }
 
 .KA_pvp_hab p {
@@ -288,10 +291,17 @@ on .KA_pvp_hab_t tag {
   width: auto !important;
   max-width: fit-content !important;
   background: var(--c);
-  border-color: var(--c);
-  color: #0b0b0b;
-  font-weight: 400 !important;
-  padding: 2px 5px;
+  border: 1px solid var(--c);
+  color: #0b0b0b !important;
+  -webkit-text-fill-color: #0b0b0b !important;
+  text-shadow: none !important;
+  font-size: 8px !important;
+  letter-spacing: 0 !important;
+  line-height: 1.1 !important;
+  font-weight: 700 !important;
+  padding: 2px 5px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
 }
 
 on .KA_pvp_hab p {
