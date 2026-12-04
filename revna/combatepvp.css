@@ -418,7 +418,7 @@ ko .KA_pvp_hab_t tag {
 }
 
 .KA_pvp_res.impacto .KA_pvp_tramo b::after { content: "Impacto"; }
-.KA_pvp_res.contra .KA_pvp_tramo b::after { content: "Contra"; }
+.KA_pvp_res.contra .KA_pvp_tramo b::after { content: "Contraataque"; font-size: 15px; letter-spacing: 0; }
 .KA_pvp_res.choque .KA_pvp_tramo b::after { content: "Choque"; }
 
 .KA_pvp_dado dado {
