@@ -408,20 +408,26 @@ ko .KA_pvp_hab_t tag {
 .KA_pvp_res.contra { --g: "\e253"; }
 .KA_pvp_res.choque { --g: "\e41b"; }
 
-.KA_pvp_res.impacto .KA_pvp_dado::before,
-.KA_pvp_res.contra .KA_pvp_dado::before,
-.KA_pvp_res.choque .KA_pvp_dado::before {
+.KA_pvp_res.impacto::after,
+.KA_pvp_res.contra::after,
+.KA_pvp_res.choque::after {
   content: var(--g);
   font-family: game-icons;
   position: absolute;
-  left: 50%;
-  top: 56%;
-  transform: translate(-60%, -50%);
-  font-size: 70px;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 54px;
   line-height: 1;
   color: var(--turn);
-  opacity: .13;
+  opacity: .14;
   pointer-events: none;
+}
+
+.KA_pvp_res.impacto .KA_pvp_log,
+.KA_pvp_res.contra .KA_pvp_log,
+.KA_pvp_res.choque .KA_pvp_log {
+  padding-right: 62px;
 }
 .KA_pvp_res.choque .KA_pvp_tramo b::after { content: "Choque"; }
 
