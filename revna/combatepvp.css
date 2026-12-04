@@ -91,21 +91,6 @@
   padding: 0 10px;
 }
 
-.KA_pvp_card.turn {
-  border-color: var(--c);
-  box-shadow: inset 0 0 15px rgba(0,0,0,0.7), 0 0 10px rgba(0,0,0,0.6);
-}
-
-.KA_pvp_card.turn .KA_pvp_head {
-  border-bottom-color: var(--c);
-  box-shadow: inset 0 2px 0 var(--c);
-}
-
-.KA_pvp_cols .KA_pvp_card:not(.turn):has(~ .turn),
-.KA_pvp_cols .turn ~ .KA_pvp_card:not(.turn) {
-  opacity: .72;
-}
-
 .KA_pvp_card.p2 .KA_pvp_head {
   justify-content: flex-end;
   text-align: right;
