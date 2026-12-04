@@ -1,6 +1,7 @@
 @import url('https://hartrp.github.io/gameicons-font/css/game-icons.css');
 
 .KA_pvp {
+  width: 540px !important;
   min-width: 540px !important;
   max-width: none !important;
   margin: 0 auto !important;
@@ -418,6 +419,7 @@ ko .KA_pvp_hab_t tag {
   letter-spacing: .5px;
 }
 
+.KA_pvp_res.contra .KA_pvp_tramo b { bottom: 4px !important; }
 .KA_pvp_res.impacto .KA_pvp_tramo b::after { content: "Impacto"; }
 .KA_pvp_res.contra .KA_pvp_tramo b::after { content: "Contra\A ataque"; white-space: pre; display: block; font-size: 17px; line-height: 1 !important; letter-spacing: .5px; }
 
