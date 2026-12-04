@@ -408,11 +408,11 @@ ko .KA_pvp_hab_t tag {
   content: "";
   display: none;
   position: absolute;
-  top: 7px;
-  left: 45px;
-  width: 16px;
-  height: 16px;
-  margin-left: -8px;
+  top: 6px;
+  left: 6px;
+  width: 14px;
+  height: 14px;
+  margin-left: 0;
   background: var(--turn);
   opacity: .85;
   -webkit-mask: var(--ico) center / contain no-repeat;
