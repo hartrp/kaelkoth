@@ -207,7 +207,8 @@
 }
 
 .KA_pvp_habs on,
-.KA_pvp_habs ko {
+.KA_pvp_habs ko,
+.KA_pvp_habs off {
   display: block;
 }
 
@@ -317,17 +318,20 @@ on .KA_pvp_hab p {
   color: #b5b5b5;
 }
 
-ko .KA_pvp_hab {
+ko .KA_pvp_hab,
+off .KA_pvp_hab {
   opacity: 0.4;
   filter: grayscale(100%);
 }
 
-ko .KA_pvp_hab_t b {
+ko .KA_pvp_hab_t b,
+off .KA_pvp_hab_t b {
   text-decoration: line-through;
   color: #777;
 }
 
-ko .KA_pvp_hab_t tag {
+ko .KA_pvp_hab_t tag,
+off .KA_pvp_hab_t tag {
   border-color: #222;
   color: #555;
 }
