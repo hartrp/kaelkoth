@@ -102,7 +102,7 @@
   color: transparent;
   -webkit-text-stroke: .5px var(--c);
   text-shadow: 1px 1px 0px #abaaaa, 0 2px 4px #000;
-  font-size: 30px;
+  font-size: 28px;
   line-height: 1.1 !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -114,7 +114,7 @@
   font-size: 10px !important;
   line-height: 1.2 !important;
   text-transform: uppercase;
-  letter-spacing: 1.2px;
+  letter-spacing: .7px;
   color: #abaaaa;
   text-shadow: 1px 1px 1px #000;
   margin: 2px 0 0 0 !important;
@@ -422,13 +422,13 @@ ko .KA_pvp_hab_t tag {
   line-height: 1.1 !important;
   margin: 0 !important;
   padding: 0 !important;
-  font-family: "Gideon Roman", serif;
+  font-family: 'Highborne';
   font-style: normal;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
+  font-size: 20px;
+  text-transform: none;
+  letter-spacing: .5px;
   color: var(--turn);
-  font-weight: 700;
+  font-weight: normal;
   text-shadow: 1px 1px 2px #000;
 }
 
@@ -482,7 +482,7 @@ ko .KA_pvp_hab_t tag {
   font-size: 11px;
   color: #a3a3a3;
   line-height: 140%;
-  text-align: left;
+  text-align: justify;
   text-shadow: 1px 1px 2px #000;
 }
 
