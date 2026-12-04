@@ -404,30 +404,22 @@ ko .KA_pvp_hab_t tag {
   background: linear-gradient(to bottom, transparent, #2e2e2e 25%, #2e2e2e 75%, transparent);
 }
 
-.KA_pvp_dado::before {
-  content: "";
-  display: none;
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  width: 14px;
-  height: 14px;
-  margin-left: 0;
-  background: var(--turn);
-  opacity: .85;
-  -webkit-mask: var(--ico) center / contain no-repeat;
-  mask: var(--ico) center / contain no-repeat;
+.KA_pvp_res.impacto .KA_pvp_tramo b,
+.KA_pvp_res.contra .KA_pvp_tramo b,
+.KA_pvp_res.choque .KA_pvp_tramo b {
+  font-size: 0 !important;
 }
 
-.KA_pvp_res.impacto .KA_pvp_dado::before,
-.KA_pvp_res.contra .KA_pvp_dado::before,
-.KA_pvp_res.choque .KA_pvp_dado::before {
-  display: block;
+.KA_pvp_res.impacto .KA_pvp_tramo b::after,
+.KA_pvp_res.contra .KA_pvp_tramo b::after,
+.KA_pvp_res.choque .KA_pvp_tramo b::after {
+  font-size: 20px;
+  letter-spacing: .5px;
 }
 
-.KA_pvp_res.impacto { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.6 6.4L21 4.8l-2.6 6.6L23 12l-4.6.6L21 19.2l-6.4-2.6L12 23l-2.6-6.4L3 19.2l2.6-6.6L1 12l4.6-.6L3 4.8l6.4 2.6z'/%3E%3C/svg%3E"); }
-.KA_pvp_res.contra { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 3L2 9.5 9 16v-4h6a3 3 0 010 6h-3v3h3a6 6 0 000-12H9z'/%3E%3C/svg%3E"); }
-.KA_pvp_res.choque { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13 1L4 14h6l-2 9 11-14h-6z'/%3E%3C/svg%3E"); }
+.KA_pvp_res.impacto .KA_pvp_tramo b::after { content: "Impacto"; }
+.KA_pvp_res.contra .KA_pvp_tramo b::after { content: "Contra"; }
+.KA_pvp_res.choque .KA_pvp_tramo b::after { content: "Choque"; }
 
 .KA_pvp_dado dado {
   position: static;
