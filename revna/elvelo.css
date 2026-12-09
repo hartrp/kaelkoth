@@ -145,3 +145,5 @@
 .vd n{font-weight:600;color:var(--gold)}
 .vd s{text-decoration:none;color:#fff;padding:0 4px 3px;background:linear-gradient(90deg,transparent,var(--gold) 18%,var(--gold) 82%,transparent) left bottom/100% 1px no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .vd c{font-style:italic;color:var(--gold)}
+
+.vd p,.vd-tl div,.vd-niv details div,.vd-des div div,.vd-cr span,.vd-trio span,.vd-duo span,.vd-lead,.vd-li li{font:14px/1.8 "Gideon Roman",Georgia,serif!important}
